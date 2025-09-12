@@ -3,12 +3,10 @@ import re
 import os
 import sys
 
-# allowing python to import funcs from parent directory util folder
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from utils.common_functions import save_to_format
 
-# define the file path
 file_path= 'input/icd10cm_order_2025.txt'
 
 # This initializes a blank list to hold the parsed codes (e.g., individual rows from the text file)
@@ -44,12 +42,11 @@ with open(file_path, 'r', encoding='utf-8') as file:
             'level': level,
             'description': description,
             'description_detailed': description_detailed,
-            'last_updated': '09-10-2025'
+            'last_updated': '09-12-2025'
         })
 
 ## Create a DataFrame from the parsed codes
 icdcodes = pd.DataFrame(codes)
 
-# using the called save_to_format function to change the df_small dataframe, to a csv in output folder
-save_to_format(icdcodes, baseFile="icd10cm_order_2025")
+save_to_format(icdcodes, baseFile="icd10cm_order_2025") #using recalled save_to_format to save as csv
 
